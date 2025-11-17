@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GRETP — Dubai MVP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<div id="app">
+  <div id="login" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 to-blue-50">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden">
+      <div class="bg-emerald-600 p-6 text-center">
+        <div class="text-4xl mb-2">🏢</div>
+        <h1 class="text-2xl font-bold text-white">GRETP</h1>
+        <p class="text-emerald-100">Dubai • Real Estate Platform</p>
+      </div>
+      <div class="p-6">
+        <h2 class="text-xl font-bold mb-4">Login (Demo)</h2>
+        <input type="text" id="name" placeholder="Your Name" class="w-full p-3 mb-3 border rounded" />
+        <input type="email" id="email" placeholder="Email" class="w-full p-3 mb-3 border rounded" />
+        <input type="text" id="invite" placeholder="Invitation Code" value="GRETP-DXB-2025" class="w-full p-3 mb-4 border rounded" />
+        
+        <button onclick="login()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded font-medium">
+          ✅ Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <header class="bg-white shadow">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between">
+        <div class="flex items-center space-x-2">
+          <div class="bg-emerald-600 text-white p-2 rounded">🏢</div>
+          <h1 class="text-2xl font-bold text-emerald-700">GRETP</h1>
+        </div>
+        <button onclick="logout()" class="px-4 py-2 bg-gray-100 rounded">Logout</button>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <h1 class="text-3xl font-bold mb-6">Dashboard — Welcome, <span id="user-name">Alex</span></h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="border rounded-lg p-5">
+          <h3 class="font-bold">Marina Apartment</h3>
+          <span class="inline-block mt-1 px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-sm">🍃 Green Leaf • 1% Off</span>
+          <p class="text-emerald-600 mt-2">Match: 94%</p>
+          <button onclick="alert('Contacting Agent Sarah...')" class="mt-4 w-full bg-emerald-600 text-white py-2 rounded">
+            Contact Agent
+          </button>
+        </div>
+        <div class="border rounded-lg p-5">
+          <h3 class="font-bold">Downtown Loft</h3>
+          <p class="text-gray-600 mt-2">Match: 89%</p>
+          <button onclick="alert('Contacting Agent James...')" class="mt-4 w-full bg-emerald-600 text-white py-2 rounded">
+            Contact Agent
+          </button>
+        </div>
+        <div class="border rounded-lg p-5">
+          <h3 class="font-bold">Palm Villa</h3>
+          <span class="inline-block mt-1 px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-sm">🍃 Green Leaf</span>
+          <p class="text-emerald-600 mt-2">Match: 91%</p>
+          <button onclick="alert('Contacting Agent Layla...')" class="mt-4 w-full bg-emerald-600 text-white py-2 rounded">
+            Contact Agent
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button onclick="alert('Opening Chat with Agent Sarah...')" class="p-4 text-left bg-blue-50 rounded">
+          💬 Deal Chat
+        </button>
+        <button onclick="alert('Opening Ancillary Services...')" class="p-4 text-left bg-green-50 rounded">
+          🛠️ Services (Moving, Legal, etc.)
+        </button>
+        <button onclick="alert('✅ Contract finalized in Dubai office!')" class="p-4 text-left bg-emerald-50 rounded">
+          ✍️ Finalize in Dubai Office
+        </button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  function login() {
+    const name = document.getElementById('name').value || 'Alex';
+    document.getElementById('user-name').textContent = name;
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+  }
+  function logout() {
+    document.getElementById('dashboard').classList.add('hidden');
+    document.getElementById('login').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
+
